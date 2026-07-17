@@ -1,36 +1,37 @@
-app = "lemme"
-primary_region = "sjc"
+# fly.toml app configuration file generated for lemme on 2026-07-16T21:25:50-07:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'lemme'
+primary_region = 'sjc'
 
 [build]
-
 [env]
-  LEMME_DATA = "/data/problems.json"
-  # Set to the frontend origin when the UI is hosted separately (GitHub Pages).
-  # Leave unset if only serving the embedded UI from this app.
-  LEMME_CORS_ORIGIN = "https://sweeneyngo.github.io"
+  LEMME_CORS_ORIGIN = 'https://www.ifuxyl.dev,https://ifuxyl.dev,https://sweeneyngo.github.io'
+  LEMME_DATA = '/data/problems.json'
+
+[[mounts]]
+  source = 'lemme_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
-[[http_service.checks]]
-  grace_period = "10s"
-  interval = "30s"
-  method = "GET"
-  timeout = "5s"
-  path = "/health"
-
-# Persists problems.json across deploys/restarts.
-# Create once with:  fly volumes create lemme_data --region sjc --size 1
-[mounts]
-  source = "lemme_data"
-  destination = "/data"
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/health'
 
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '512mb'
+  cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 512
