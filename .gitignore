@@ -1,0 +1,6 @@
+/frontend/node_modules/
+/backend/dist/
+/backend/lemme
+/backend/problems.json
+/backend/problems.json.tmp
+*.tmp
