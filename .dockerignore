@@ -1,0 +1,8 @@
+**/node_modules
+backend/dist
+frontend/dist
+backend/problems.json
+backend/problems.json.tmp
+*.tmp
+.git
+.github
