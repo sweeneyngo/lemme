@@ -1,0 +1,312 @@
+@font-face {
+  font-family: "Jersey 10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/jersey10.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/spacemono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/spacemono-700.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Jersey 10", ui-monospace, "Courier New", monospace;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", "Menlo",
+    "Consolas", "Courier New", monospace;
+  --paper: #e9e4d0;
+  --panel: #ece7d4;
+  --ink: #23201a;
+  --ink-soft: #6f6a58;
+  --line: #cbc1a4;
+  --line-strong: #b3a888;
+  --line-soft: #d3cbb2;
+  --easy: #5c7551;
+  --medium: #9a7d3f;
+  --hard: #a75647;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Halftone dither grain over the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--ink) 0.5px, transparent 0.7px);
+  background-size: 3px 3px;
+  opacity: 0.06;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.marks {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 36px;
+  color: var(--ink-soft);
+}
+
+.mark {
+  position: absolute;
+  line-height: 1;
+}
+
+.mark-a {
+  top: 3px;
+  left: 0;
+  font-size: 19px;
+}
+
+.mark-b {
+  top: 19px;
+  left: 13px;
+  font-size: 11px;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+
+/* Dithered fade divider — crisp dot grid stepped down in density */
+.dither {
+  height: 56px;
+  margin: 0.7rem 0 1.3rem;
+  background-image: radial-gradient(var(--ink) 44%, transparent 47%);
+  background-size: 4px 4px;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0 26%,
+    rgba(0, 0, 0, 0.55) 26% 54%,
+    rgba(0, 0, 0, 0.22) 54% 80%,
+    transparent 80%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0 26%,
+    rgba(0, 0, 0, 0.55) 26% 54%,
+    rgba(0, 0, 0, 0.22) 54% 80%,
+    transparent 80%
+  );
+}
+
+/* Status lines */
+.status {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 2.5rem 0;
+  font-size: 0.9rem;
+}
+
+.status.error {
+  color: var(--hard);
+}
+
+.caught-up p {
+  margin: 0;
+}
+
+.caught-up .next {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Cards */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.15rem 1.15rem;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card.busy {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.72rem;
+}
+
+.idx {
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.difficulty {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.difficulty.easy {
+  color: var(--easy);
+}
+
+.difficulty.medium {
+  color: var(--medium);
+}
+
+.difficulty.hard {
+  color: var(--hard);
+}
+
+.category {
+  margin-left: auto;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+/* Grade buttons */
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.grades button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.35rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.grades button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-color: var(--line-strong);
+}
+
+.grades button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.grades button.forgot:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--hard) 16%, transparent);
+  border-color: var(--hard);
+  color: var(--hard);
+}
+
+.grades button.easy:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--easy) 16%, transparent);
+  border-color: var(--easy);
+  color: var(--easy);
+}
+
+/* Colophon */
+.colophon {
+  margin-top: 2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
