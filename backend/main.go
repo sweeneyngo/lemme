@@ -20,7 +20,14 @@ func main() {
 
 	weights := CategoryWeights(Problems, CategoryPopularity)
 	srv := newServer(store, Problems, weights, dayClock)
-	handler := withCORS(os.Getenv("LEMME_CORS_ORIGIN"), srv.routes())
+
+	corsOrigin := os.Getenv("LEMME_CORS_ORIGIN")
+	if corsOrigin == "" {
+		log.Print("cors: disabled (LEMME_CORS_ORIGIN unset)")
+	} else {
+		log.Printf("cors: allowing %q", corsOrigin)
+	}
+	handler := withCORS(corsOrigin, srv.routes())
 
 	log.Printf("lemme: %d problems, serving on %s (data: %s)", len(Problems), addr, path)
 	if err := http.ListenAndServe(addr, handler); err != nil {
